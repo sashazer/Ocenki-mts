@@ -1,42 +1,74 @@
 package com.example.kpicalculator
-private fun btn(t: String, c: String, fn: () -> Unit) = Button(this).apply {
-        text = t; setTextColor(Color.WHITE); setBackgroundColor(Color.parseColor(c)); textSize = 13f
-        layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(6, 10, 6, 0) }; setOnClickListener { fn() }
-    }
-    private fun inc(e: EditText) = e.setText("${(e.text.toString().toIntOrNull() ?: 0) + 1}")
 
-    private fun calc() {
-        val fv = f.text.toString().toIntOrNull() ?: 0; val sv = s.text.toString().toIntOrNull() ?: 0
-        val gv = g.text.toString().toIntOrNull() ?: 0; val nv = n.text.toString().toIntOrNull() ?: 0; val bv = b.text.toString().toIntOrNull() ?: 0
-        getSharedPreferences("kpi", Context.MODE_PRIVATE).edit().putString("st", store.text.toString()).putInt("f", fv).putInt("s", sv).putInt("g", gv).putInt("n", nv).putInt("b", bv).apply()
+import android.content.Context
+import android.graphics.Color
+import android.graphics.Typeface
+import android.os.Bundle
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
+import android.view.Gravity
+import android.view.View
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import kotlin.math.roundToInt
 
-        val st = fv + sv; val se = if (st > 0) fv * 100.0 / st else 100.0; val sr = se.roundToInt()
-        slRes.text = "SL: $sr% (${"%.2f".format(se)}%) • Коэф: ${if (sr >= 92) "1,5" else "0,25"}"
-        if (sr >= 92) {
-            var m = 0; while ((fv * 100.0 / (st + m + 1)).roundToInt() >= 92 && m < 500) m++
-            slHnt.setTextColor(Color.parseColor("#22C55E")); slHnt.text = "✓ Цель 92% выполнена! Запас: $m 🐌"
-        } else {
-            var nr = 0; var ns = 0
-            while (st + nr > 0 && ((fv + nr) * 100.0 / (st + nr)).roundToInt() < 92 && nr < 5000) nr++
-            while (st + ns > 0 && (fv + ns) * 100.0 / (st + ns) < 92.0 && ns < 5000) ns++
-            slHnt.setTextColor(Color.parseColor("#EF4444")); slHnt.text = "До коэф. 1,5 (92%): +$nr 🚀 (окр.) или +$ns 🚀 (строго)"
+class MainActivity : AppCompatActivity() {
+    private lateinit var st: EditText
+    private lateinit var f: EditText
+    private lateinit var s: EditText
+    private lateinit var g: EditText
+    private lateinit var n: EditText
+    private lateinit var b: EditText
+    private lateinit var slRes: TextView
+    private lateinit var slHnt: TextView
+    private lateinit var tnRes: TextView
+    private lateinit var tnHnt: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val p = getSharedPreferences("kpi", Context.MODE_PRIVATE)
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(28, 28, 28, 40) }
+
+        st = EditText(this).apply { setText(p.getString("st", "1782")); hint = "Номер точки"; setTextColor(Color.WHITE); setHintTextColor(Color.GRAY); textSize = 18f }
+        root.addView(card().apply { addView(lbl("📍 Номер точки:", "#38BDF8")); addView(st) })
+
+        slRes = lbl("", "#FFFFFF", 19f); slHnt = lbl("", "#94A3B8", 14f)
+        f = num(p.getInt("f", 12)); s = num(p.getInt("s", 2))
+        root.addView(card().apply {
+            addView(slRes); addView(slHnt)
+            addView(row(col("🚀 Высокие", f), col("🐌 Низкие", s)))
+            addView(row(btn("+1 🚀", "#14532D") { inc(f) }, btn("+1 🐌", "#7F1D1D") { inc(s) }))
+        })
+
+        tnRes = lbl("", "#FFFFFF", 19f); tnHnt = lbl("", "#94A3B8", 14f)
+        g = num(p.getInt("g", 14)); n = num(p.getInt("n", 0)); b = num(p.getInt("b", 1))
+        root.addView(card().apply {
+            addView(tnRes); addView(tnHnt)
+            addView(row(col("😊 9-10", g), col("😐 7-8", n), col("😡 1-6", b)))
+            addView(row(btn("+1 😊", "#14532D") { inc(g) }, btn("+1 😐", "#78350F") { inc(n) }, btn("+1 😡", "#7F1D1D") { inc(b) }))
+        })
+
+        root.addView(row(
+            btn("Сбросить в 0", "#7F1D1D") { listOf(f, s, g, n, b).forEach { it.setText("0") } },
+            btn("Вернуть 12/2 и 14/0/1", "#334155") { f.setText("12"); s.setText("2"); g.setText("14"); n.setText("0"); b.setText("1") }
+        ))
+
+        setContentView(ScrollView(this).apply { setBackgroundColor(Color.parseColor("#0F172A")); addView(root) })
+
+        val w = object : TextWatcher {
+            override fun afterTextChanged(x: Editable?) = calc()
+            override fun beforeTextChanged(x: CharSequence?, a: Int, c: Int, d: Int) {}
+            override fun onTextChanged(x: CharSequence?, a: Int, c: Int, d: Int) {}
         }
-
-        val tt = gv + nv + bv; val te = if (tt > 0) (gv - bv) * 100.0 / tt else 0.0; val tr = te.roundToInt()
-        tnRes.text = "tNPS: $tr% (${"%.2f".format(te)}%) • Коэф: ${if (tr >= 82) "1,5" else if (tr >= 77) "1" else "0"}"
-        if (tr >= 82) {
-            var bm = 0; var nm = 0
-            while (((gv - bv - bm - 1) * 100.0 / (tt + bm + 1)).roundToInt() >= 82 && bm < 500) bm++
-            while (((gv - bv) * 100.0 / (tt + nm + 1)).roundToInt() >= 82 && nm < 500) nm++
-            tnHnt.setTextColor(Color.parseColor("#22C55E")); tnHnt.text = "✓ Коэф. 1,5! Запас: $bm 😡 или $nm 😐"
-        } else if (tr >= 77) {
-            var n8 = 0; while (tt + n8 > 0 && ((gv + n8 - bv) * 100.0 / (tt + n8)).roundToInt() < 82 && n8 < 5000) n8++
-            tnHnt.setTextColor(Color.parseColor("#F59E0B")); tnHnt.text = "Коэф. 1. До 1,5 (82%): +$n8 😊"
-        } else {
-            var n7 = 0; var n8 = 0
-            while (tt + n7 > 0 && ((gv + n7 - bv) * 100.0 / (tt + n7)).roundToInt() < 77 && n7 < 5000) n7++
-            while (tt + n8 > 0 && ((gv + n8 - bv) * 100.0 / (tt + n8)).roundToInt() < 82 && n8 < 5000) n8++
-            tnHnt.setTextColor(Color.parseColor("#EF4444")); tnHnt.text = "Коэф. 0. До 1 (77%): +$n7 😊 • До 1,5 (82%): +$n8 😊"
-        }
+        listOf(st, f, s, g, n, b).forEach { it.addTextChangedListener(w) }
+        calc()
     }
-}
+
+    private fun card() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.parseColor("#1E293B")); setPadding(24, 24, 24, 24)
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, 0, 0, 20) }
+    }
+    private fun lbl(t: String, c: String, sz: Float = 15f) = TextView(this).apply { text = t; setTextColor(Color.parseColor(c)); textSize = sz; setTypeface(null, Typeface.BOLD) }
+    private fun num(v: Int) = EditText(this).apply { setText("$v"); inputType = InputType.TYPE_CLASS_NUMBER; gravity = Gravity.CENTER; setTextColor(Color.WHITE); textSize = 18f }
+    private fun col(t: String, e: EditText) = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f); addView(lbl(t, "#94A3B8", 12f).apply { gravity = Gravity.CENTER }); addView(e) }
