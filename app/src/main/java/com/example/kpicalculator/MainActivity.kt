@@ -1,108 +1,42 @@
 package com.example.kpicalculator
-
-import android.graphics.Color
-import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.widget.EditText
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import kotlin.math.ceil
-import kotlin.math.floor
-import kotlin.math.round
-
-class MainActivity : AppCompatActivity() {
-
-    private lateinit var etTnpsPos: EditText
-    private lateinit var etTnpsNeu: EditText
-    private lateinit var etTnpsNeg: EditText
-    private lateinit var tvTnpsResult: TextView
-
-    private lateinit var etSlFast: EditText
-    private lateinit var etSlSlow: EditText
-    private lateinit var tvSlResult: TextView
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        etTnpsPos = findViewById(R.id.etTnpsPos)
-        etTnpsNeu = findViewById(R.id.etTnpsNeu)
-        etTnpsNeg = findViewById(R.id.etTnpsNeg)
-        tvTnpsResult = findViewById(R.id.tvTnpsResult)
-
-        etSlFast = findViewById(R.id.etSlFast)
-        etSlSlow = findViewById(R.id.etSlSlow)
-        tvSlResult = findViewById(R.id.tvSlResult)
-
-        val watcher = object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                recalculate()
-            }
-            override fun afterTextChanged(s: Editable?) {}
-        }
-
-        listOf(etTnpsPos, etTnpsNeu, etTnpsNeg, etSlFast, etSlSlow).forEach {
-            it.addTextChangedListener(watcher)
-        }
-
-        recalculate()
+private fun btn(t: String, c: String, fn: () -> Unit) = Button(this).apply {
+        text = t; setTextColor(Color.WHITE); setBackgroundColor(Color.parseColor(c)); textSize = 13f
+        layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(6, 10, 6, 0) }; setOnClickListener { fn() }
     }
+    private fun inc(e: EditText) = e.setText("${(e.text.toString().toIntOrNull() ?: 0) + 1}")
 
-    private fun recalculate() {
-        val pos = etTnpsPos.text.toString().toIntOrNull() ?: 0
-        val neu = etTnpsNeu.text.toString().toIntOrNull() ?: 0
-        val neg = etTnpsNeg.text.toString().toIntOrNull() ?: 0
-        val totalTnps = pos + neu + neg
+    private fun calc() {
+        val fv = f.text.toString().toIntOrNull() ?: 0; val sv = s.text.toString().toIntOrNull() ?: 0
+        val gv = g.text.toString().toIntOrNull() ?: 0; val nv = n.text.toString().toIntOrNull() ?: 0; val bv = b.text.toString().toIntOrNull() ?: 0
+        getSharedPreferences("kpi", Context.MODE_PRIVATE).edit().putString("st", store.text.toString()).putInt("f", fv).putInt("s", sv).putInt("g", gv).putInt("n", nv).putInt("b", bv).apply()
 
-        if (totalTnps == 0) {
-            tvTnpsResult.text = "Введите оценки для расчета"
+        val st = fv + sv; val se = if (st > 0) fv * 100.0 / st else 100.0; val sr = se.roundToInt()
+        slRes.text = "SL: $sr% (${"%.2f".format(se)}%) • Коэф: ${if (sr >= 92) "1,5" else "0,25"}"
+        if (sr >= 92) {
+            var m = 0; while ((fv * 100.0 / (st + m + 1)).roundToInt() >= 92 && m < 500) m++
+            slHnt.setTextColor(Color.parseColor("#22C55E")); slHnt.text = "✓ Цель 92% выполнена! Запас: $m 🐌"
         } else {
-            val tnps = ((pos - neg).toDouble() / totalTnps) * 100.0
-            val roundedTnps = round(tnps).toInt()
-            val coeff = when {
-                tnps < 77.0 -> "0"
-                tnps < 82.0 -> "1"
-                else -> "1,5"
-            }
-
-            val info = if (tnps >= 82.0) {
-                // Запас негативных оценок до падения ниже 82%: (pos - (neg + x)) / (total + x) >= 0.82
-                val maxNeg = floor((pos - neg - 0.82 * totalTnps) / 1.82).toInt().coerceAtLeast(0)
-                "Запас прочности до порога 82%: $maxNeg негат. оценок"
-            } else {
-                // Сколько нужно положительных до 82%: (pos + x - neg) / (total + x) >= 0.82
-                val needPos = ceil((0.82 * totalTnps - pos + neg) / 0.18).toInt().coerceAtLeast(0)
-                "До коэффициента 1,5 (82%) нужно: +$needPos положит. оценок"
-            }
-
-            tvTnpsResult.setTextColor(if (tnps >= 82.0) Color.parseColor("#2E7D32") else Color.parseColor("#E65100"))
-            tvTnpsResult.text = "Результат: $roundedTnps% (${String.format("%.2f", tnps)}%)\nКоэффициент: $coeff\n$info"
+            var nr = 0; var ns = 0
+            while (st + nr > 0 && ((fv + nr) * 100.0 / (st + nr)).roundToInt() < 92 && nr < 5000) nr++
+            while (st + ns > 0 && (fv + ns) * 100.0 / (st + ns) < 92.0 && ns < 5000) ns++
+            slHnt.setTextColor(Color.parseColor("#EF4444")); slHnt.text = "До коэф. 1,5 (92%): +$nr 🚀 (окр.) или +$ns 🚀 (строго)"
         }
 
-        val fast = etSlFast.text.toString().toIntOrNull() ?: 0
-        val slow = etSlSlow.text.toString().toIntOrNull() ?: 0
-        val totalSl = fast + slow
-
-        if (totalSl == 0) {
-            tvSlResult.text = "Введите оценки для расчета"
+        val tt = gv + nv + bv; val te = if (tt > 0) (gv - bv) * 100.0 / tt else 0.0; val tr = te.roundToInt()
+        tnRes.text = "tNPS: $tr% (${"%.2f".format(te)}%) • Коэф: ${if (tr >= 82) "1,5" else if (tr >= 77) "1" else "0"}"
+        if (tr >= 82) {
+            var bm = 0; var nm = 0
+            while (((gv - bv - bm - 1) * 100.0 / (tt + bm + 1)).roundToInt() >= 82 && bm < 500) bm++
+            while (((gv - bv) * 100.0 / (tt + nm + 1)).roundToInt() >= 82 && nm < 500) nm++
+            tnHnt.setTextColor(Color.parseColor("#22C55E")); tnHnt.text = "✓ Коэф. 1,5! Запас: $bm 😡 или $nm 😐"
+        } else if (tr >= 77) {
+            var n8 = 0; while (tt + n8 > 0 && ((gv + n8 - bv) * 100.0 / (tt + n8)).roundToInt() < 82 && n8 < 5000) n8++
+            tnHnt.setTextColor(Color.parseColor("#F59E0B")); tnHnt.text = "Коэф. 1. До 1,5 (82%): +$n8 😊"
         } else {
-            val sl = (fast.toDouble() / totalSl) * 100.0
-            val roundedSl = round(sl).toInt()
-            val coeff = if (sl >= 92.0) "1,5" else "0,25"
-
-            val info = if (sl >= 92.0) {
-                val maxSlow = floor((fast - 0.92 * totalSl) / 0.92).toInt().coerceAtLeast(0)
-                "Цель выполнена! Запас: $maxSlow медленных оценок"
-            } else {
-                // (fast + x) / (totalSl + x) >= 0.92 => x >= (0.92 * totalSl - fast) / 0.08
-                val needFast = ceil((0.92 * totalSl - fast) / 0.08).toInt().coerceAtLeast(0)
-                "До коэффициента 1,5 (92%) нужно: +$needFast быстрых подряд"
-            }
-
-            tvSlResult.setTextColor(if (sl >= 92.0) Color.parseColor("#2E7D32") else Color.parseColor("#C62828"))
-            tvSlResult.text = "Результат: $roundedSl% (${String.format("%.2f", sl)}%)\nКоэффициент: $coeff\n$info"
+            var n7 = 0; var n8 = 0
+            while (tt + n7 > 0 && ((gv + n7 - bv) * 100.0 / (tt + n7)).roundToInt() < 77 && n7 < 5000) n7++
+            while (tt + n8 > 0 && ((gv + n8 - bv) * 100.0 / (tt + n8)).roundToInt() < 82 && n8 < 5000) n8++
+            tnHnt.setTextColor(Color.parseColor("#EF4444")); tnHnt.text = "Коэф. 0. До 1 (77%): +$n7 😊 • До 1,5 (82%): +$n8 😊"
         }
     }
 }
