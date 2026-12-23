@@ -18,7 +18,6 @@ body{margin:0;padding:12px;background:var(--bg);color:var(--text);display:flex;j
 .row-in{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .row-in label{font-size:13px;font-weight:700;color:var(--muted);min-width:85px}
 .row-in input,.row-in select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text);font-size:15px;font-weight:700;outline:none}
-.row-in input:focus,.row-in select:focus{border-color:var(--mts)}
 .emp-bar{display:flex;gap:5px;width:100%}
 .emp-btn{width:36px;min-width:36px;margin:0;padding:0;font-size:15px;background:var(--bg);border:1px solid var(--border);color:var(--text)}
 .top{display:flex;justify-content:space-between;align-items:center}
@@ -31,9 +30,8 @@ body{margin:0;padding:12px;background:var(--bg);color:var(--text);display:flex;j
 .box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:7px;text-align:center}
 .box input{width:54px;background:transparent;border:none;color:var(--text);font-size:19px;font-weight:800;text-align:center;outline:none}
 .pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-button{border:none;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:800;width:100%;cursor:pointer;transition:opacity 0.15s}
-button:active{opacity:0.75}
-button:disabled{opacity:0.35;cursor:not-allowed}
+button{border:none;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:800;width:100%;cursor:pointer}
+button:disabled{opacity:0.35}
 .m-btn{background:#FFFFFF;color:var(--muted);border:1px solid var(--border)}
 .bg{background:#E6F7EF;color:#007A40;border:1px solid #B7EBD2}
 .by{background:#FEF6E6;color:#B45309;border:1px solid #FDE3B0}
@@ -46,208 +44,124 @@ button:disabled{opacity:0.35;cursor:not-allowed}
 </head>
 <body>
 <div class="c">
-<div class="header"><b>МТС • Контроль KPI</b><span>SL / tNPS</span></div>
-
+<div class="header"><b>МТС • Контроль KPI</b><div style="display:flex;gap:6px;align-items:center"><span>SL / tNPS</span><button onclick="openDS()" style="width:auto;background:#1D2023;color:#FFF;padding:4px 10px;border-radius:6px;font-size:11px">📊 ДС</button></div></div>
 <div class="card">
 <div class="row-in"><label>📍 Точка:</label><input type="text" id="tt" value="i782" placeholder="i782"></div>
-<div class="g2">
-<button class="bcl" onclick="pushCloud()">☁️ В облако</button>
-<button class="bld" onclick="pullCloud()">🔄 Из облака</button>
+<div class="g2"><button class="bcl" onclick="pushCloud()">☁️ В облако</button><button class="bld" onclick="pullCloud()">🔄 Из облака</button></div>
 </div>
-</div>
-
-<!-- 1. ОБЩИЙ SL МАГАЗИНА -->
 <div class="card">
 <div class="top"><b>Общий SL магазина (92%)</b><span class="badge" id="sc">Коэф: 0,25</span></div>
-<div class="big" id="sp">86%</div>
-<div class="sub" id="se"></div>
-<div class="hint" id="sh"></div>
+<div class="big" id="sp">86%</div><div class="sub" id="se"></div><div class="hint" id="sh"></div>
 <div class="g2">
 <div class="box">🚀 <input type="number" id="f" value="12"><div class="pm"><button class="m-btn" onclick="a('f',-1)">-1</button><button class="bg" onclick="a('f',1)">+1</button></div></div>
 <div class="box">🐌 <input type="number" id="s" value="2"><div class="pm"><button class="m-btn" onclick="a('s',-1)">-1</button><button class="br" onclick="a('s',1)">+1</button></div></div>
 </div>
 </div>
-<!-- 2. tNPS (ОБЩИЙ ПО ТОЧКЕ / ЛИЧНЫЙ У СОТРУДНИКОВ) -->
 <div class="card emp-card">
-<div class="row-in">
-<label>👤 Профиль:</label>
-<div class="emp-bar">
-<select id="emp" onchange="switchEmp()"></select>
-<button class="emp-btn" id="btnRen" onclick="renEmp()" title="Переименовать">✎</button>
-<button class="emp-btn" onclick="addEmp()" title="Добавить">+</button>
-<button class="emp-btn" id="btnDel" onclick="delEmp()" title="Удалить">✕</button>
-</div>
-</div>
+<div class="row-in"><label>👤 Профиль:</label><div class="emp-bar"><select id="emp" onchange="switchEmp()"></select><button class="emp-btn" id="btnRen" onclick="renEmp()">✎</button><button class="emp-btn" onclick="addEmp()">+</button><button class="emp-btn" id="btnDel" onclick="delEmp()">✕</button></div></div>
 <div class="top"><b id="tnpsTitle">Общий tNPS точки (77% / 82%)</b><span class="badge" id="tc">Коэф: 1,5</span></div>
-<div class="big" id="tp">87%</div>
-<div class="sub" id="te"></div>
-<div class="hint" id="th"></div>
+<div class="big" id="tp">87%</div><div class="sub" id="te"></div><div class="hint" id="th"></div>
 <div class="g3">
 <div class="box">😊 <input type="number" id="g" value="14"><div class="pm"><button class="m-btn t-btn" onclick="a('g',-1)">-1</button><button class="bg t-btn" onclick="a('g',1)">+1</button></div></div>
 <div class="box">😐 <input type="number" id="n" value="0"><div class="pm"><button class="m-btn t-btn" onclick="a('n',-1)">-1</button><button class="by t-btn" onclick="a('n',1)">+1</button></div></div>
 <div class="box">😡 <input type="number" id="b" value="1"><div class="pm"><button class="m-btn t-btn" onclick="a('b',-1)">-1</button><button class="br t-btn" onclick="a('b',1)">+1</button></div></div>
 </div>
 </div>
-
-<div class="g3">
-<button class="bsv" onclick="svP()">💾 Сохранить</button>
-<button class="bld" style="margin-top:0" onclick="ldP()">📂 Загрузить</button>
-<button class="br" style="padding:11px" onclick="zeroAll()">🗑 Сброс в 0</button>
-</div>
+<div class="g3"><button class="bsv" onclick="svP()">💾 Сохранить</button><button class="bld" onclick="ldP()">📂 Загрузить</button><button class="br" style="padding:11px" onclick="zeroAll()">🗑 Сброс в 0</button></div>
 <div class="msg" id="msg"></div>
 </div>
 <script>
 const DB_URL="https://"+"kpi-tracker-"+"e63f2-default-rtdb"+".firebaseio.com";
 const STORE_KEY="__STORE__";
-let state=JSON.parse(localStorage.getItem('mts_store_v4')||'null')||{
-  tt:'i782',
-  sl:{f:12,s:2},
-  cur:STORE_KEY,
-  list:['Сотрудник 1','Сотрудник 2'],
-  tnps:{'Сотрудник 1':{g:14,n:0,b:1},'Сотрудник 2':{g:0,n:0,b:0}}
-};
+let state=JSON.parse(localStorage.getItem('mts_store_v4')||'null')||{tt:'i782',sl:{f:12,s:2},cur:STORE_KEY,list:['Сотрудник 1','Сотрудник 2'],tnps:{'Сотрудник 1':{g:14,n:0,b:1},'Сотрудник 2':{g:0,n:0,b:0}}};
 function renderEmps(){
   const sel=document.getElementById('emp');sel.innerHTML='';
-  const storeName=document.getElementById('tt').value.trim()||'i782';
-  const oStore=document.createElement('option');
-  oStore.value=STORE_KEY;oStore.textContent='🏪 Точка '+storeName+' (общий)';
-  if(state.cur===STORE_KEY)oStore.selected=true;
-  sel.appendChild(oStore);
-
-  state.list.forEach(name=>{
-    const o=document.createElement('option');o.value=name;o.textContent=name;
-    if(name===state.cur)o.selected=true;sel.appendChild(o);
-  });
+  const sn=document.getElementById('tt').value.trim()||'i782';
+  const os=document.createElement('option');os.value=STORE_KEY;os.textContent='🏪 Точка '+sn+' (общий)';
+  if(state.cur===STORE_KEY)os.selected=true;sel.appendChild(os);
+  state.list.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;if(name===state.cur)o.selected=true;sel.appendChild(o)});
 }
-function getStoreTnps(){
-  let g=0,n=0,b=0;
-  state.list.forEach(name=>{
-    const d=state.tnps[name]||{};
-    g+=(+d.g||0);n+=(+d.n||0);b+=(+d.b||0);
-  });
-  return {g,n,b};
-}
+function getStoreTnps(){let g=0,n=0,b=0;state.list.forEach(name=>{const d=state.tnps[name]||{};g+=(+d.g||0);n+=(+d.n||0);b+=(+d.b||0)});return{g,n,b}}
 function loadVals(){
-  document.getElementById('f').value=state.sl.f??0;
-  document.getElementById('s').value=state.sl.s??0;
-  const isStore=(state.cur===STORE_KEY);
-  const storeName=document.getElementById('tt').value.trim()||'i782';
-  document.getElementById('btnRen').disabled=isStore;
-  document.getElementById('btnDel').disabled=isStore;
-  document.getElementById('tnpsTitle').textContent=isStore?`Общий tNPS точки ${storeName} (77% / 82%)`:'Личный tNPS: '+state.cur;
-  document.querySelectorAll('.t-btn').forEach(btn=>btn.disabled=isStore);
-  ['g','n','b'].forEach(k=>document.getElementById(k).readOnly=isStore);
-
-  const d=isStore?getStoreTnps():(state.tnps[state.cur]||{g:0,n:0,b:0});
-  ['g','n','b'].forEach(k=>document.getElementById(k).value=d[k]??0);
-  c();
+  document.getElementById('f').value=state.sl.f??0;document.getElementById('s').value=state.sl.s??0;
+  const isS=(state.cur===STORE_KEY),sn=document.getElementById('tt').value.trim()||'i782';
+  document.getElementById('btnRen').disabled=isS;document.getElementById('btnDel').disabled=isS;
+  document.getElementById('tnpsTitle').textContent=isS?`Общий tNPS точки ${sn} (77% / 82%)`:'Личный tNPS: '+state.cur;
+  document.querySelectorAll('.t-btn').forEach(btn=>btn.disabled=isS);
+  ['g','n','b'].forEach(k=>document.getElementById(k).readOnly=isS);
+  const d=isS?getStoreTnps():(state.tnps[state.cur]||{g:0,n:0,b:0});
+  ['g','n','b'].forEach(k=>document.getElementById(k).value=d[k]??0);c();
 }
 function switchEmp(){state.cur=document.getElementById('emp').value;loadVals()}
-function renEmp(){
-  if(state.cur===STORE_KEY)return;
-  const oldName=state.cur;
-  const name=prompt('Новое имя сотрудника:',oldName);
-  if(!name||!name.trim()||name.trim()===oldName)return;
-  const clean=name.trim();
-  if(state.list.includes(clean)){note('Такое имя уже есть');return}
-  const idx=state.list.indexOf(oldName);
-  if(idx!==-1)state.list[idx]=clean;
-  state.tnps[clean]=state.tnps[oldName]||{g:0,n:0,b:0};
-  delete state.tnps[oldName];
-  state.cur=clean;renderEmps();loadVals();note('Переименовано: '+clean);
-}
-function addEmp(){
-  const name=prompt('Имя сотрудника:');if(!name||!name.trim())return;
-  const clean=name.trim();
-  if(!state.list.includes(clean))state.list.push(clean);
-  state.cur=clean;
-  if(!state.tnps[clean])state.tnps[clean]={g:0,n:0,b:0};
-  renderEmps();loadVals();note('Добавлен: '+clean);
-}
-function delEmp(){
-  if(state.cur===STORE_KEY)return;
-  if(!confirm('Удалить сотрудника '+state.cur+'?'))return;
-  delete state.tnps[state.cur];
-  state.list=state.list.filter(x=>x!==state.cur);
-  state.cur=STORE_KEY;renderEmps();loadVals();note('Удалено');
-}
-function a(id,d){
-  if(state.cur===STORE_KEY && ['g','n','b'].includes(id))return;
-  const e=document.getElementById(id);e.value=Math.max(0,(+e.value||0)+d);c();
-}
+function renEmp(){if(state.cur===STORE_KEY)return;const o=state.cur,n=prompt('Новое имя:',o);if(!n||!n.trim()||n.trim()===o)return;const cl=n.trim();if(state.list.includes(cl)){note('Уже есть');return}const i=state.list.indexOf(o);if(i!==-1)state.list[i]=cl;state.tnps[cl]=state.tnps[o]||{g:0,n:0,b:0};delete state.tnps[o];state.cur=cl;renderEmps();loadVals()}
+function addEmp(){const n=prompt('Имя сотрудника:');if(!n||!n.trim())return;const cl=n.trim();if(!state.list.includes(cl))state.list.push(cl);state.cur=cl;if(!state.tnps[cl])state.tnps[cl]={g:0,n:0,b:0};renderEmps();loadVals()}
+function delEmp(){if(state.cur===STORE_KEY)return;if(!confirm('Удалить '+state.cur+'?'))return;delete state.tnps[state.cur];state.list=state.list.filter(x=>x!==state.cur);state.cur=STORE_KEY;renderEmps();loadVals()}
+function a(id,d){if(state.cur===STORE_KEY&&['g','n','b'].includes(id))return;const e=document.getElementById(id);e.value=Math.max(0,(+e.value||0)+d);c()}
 function note(t){const m=document.getElementById('msg');m.textContent=t;setTimeout(()=>m.textContent='',3000)}
-function st(p,b,h,ok){
-  if(ok==2){p.style.color='#00A859';b.style.background=h.style.background='#E6F7EF';b.style.color=h.style.color='#007A40'}
-  else if(ok==1){p.style.color='#D97706';b.style.background=h.style.background='#FEF6E6';b.style.color=h.style.color='#B45309'}
-  else{p.style.color='#E30611';b.style.background=h.style.background='#FDECEC';b.style.color=h.style.color='#B8000A'}
-}
-function getUrl(){
-  const t=(document.getElementById('tt').value.trim()||'i782').replace(/[^a-zA-Z0-9_-]/g,'_');
-  return `${DB_URL}/stores_v4/${t}.json`;
-}
-async function pushCloud(){
-  note('Отправка точки '+state.tt+'...');
-  const payload={sl:state.sl,list:state.list,tnps:state.tnps,upd:new Date().toLocaleString()};
-  try{
-    const r=await fetch(getUrl(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    note(r.ok?'☁️ Сохранено в облаке!':'Ошибка доступа: '+r.status);
-  }catch(e){note('Ошибка сети')}
-}
-async function pullCloud(){
-  note('Загрузка точки '+state.tt+'...');
-  try{
-    const r=await fetch(getUrl());const d=await r.json();
-    if(!d||!d.list){note('В облаке нет данных для этой точки');return}
-    state.sl=d.sl||{f:0,s:0};state.list=d.list;state.tnps=d.tnps||{};
-    if(state.cur!==STORE_KEY && !state.list.includes(state.cur))state.cur=STORE_KEY;
-    renderEmps();loadVals();note('🔄 Обновлено ('+(d.upd||'')+')');
-  }catch(e){note('Ошибка загрузки из облака')}
-}
+function st(p,b,h,ok){if(ok==2){p.style.color='#00A859';b.style.background=h.style.background='#E6F7EF';b.style.color=h.style.color='#007A40'}else if(ok==1){p.style.color='#D97706';b.style.background=h.style.background='#FEF6E6';b.style.color=h.style.color='#B45309'}else{p.style.color='#E30611';b.style.background=h.style.background='#FDECEC';b.style.color=h.style.color='#B8000A'}}
+function getUrl(){const t=(document.getElementById('tt').value.trim()||'i782').replace(/[^a-zA-Z0-9_-]/g,'_');return `${DB_URL}/stores_v4/${t}.json`}
+async function pushCloud(){note('Отправка...');try{const r=await fetch(getUrl(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({sl:state.sl,list:state.list,tnps:state.tnps,upd:new Date().toLocaleString()})});note(r.ok?'☁️ Сохранено!':'Ошибка: '+r.status)}catch(e){note('Ошибка сети')}}
+async function pullCloud(){note('Загрузка...');try{const r=await fetch(getUrl());const d=await r.json();if(!d||!d.list){note('Нет данных');return}state.sl=d.sl||{f:0,s:0};state.list=d.list;state.tnps=d.tnps||{};if(state.cur!==STORE_KEY&&!state.list.includes(state.cur))state.cur=STORE_KEY;renderEmps();loadVals();note('🔄 Обновлено')}catch(e){note('Ошибка загрузки')}}
 function c(){
-  state.tt=document.getElementById('tt').value.trim()||'i782';
-  renderEmps();
-  const fv=+document.getElementById('f').value||0;
-  const sv=+document.getElementById('s').value||0;
-  state.sl={f:fv,s:sv};
-
-  const isStore=(state.cur===STORE_KEY);
-  if(!isStore){
-    state.tnps[state.cur]={
-      g:+document.getElementById('g').value||0,
-      n:+document.getElementById('n').value||0,
-      b:+document.getElementById('b').value||0
-    };
-  }
+  state.tt=document.getElementById('tt').value.trim()||'i782';renderEmps();
+  const fv=+document.getElementById('f').value||0,sv=+document.getElementById('s').value||0;state.sl={f:fv,s:sv};
+  const isS=(state.cur===STORE_KEY);if(!isS)state.tnps[state.cur]={g:+document.getElementById('g').value||0,n:+document.getElementById('n').value||0,b:+document.getElementById('b').value||0};
   localStorage.setItem('mts_store_v4',JSON.stringify(state));
-
-  // 1. Общий SL магазина
-  const st1=fv+sv,se=st1?fv/st1*100:100,sr=Math.round(se);
-  const sp=document.getElementById('sp'),sc=document.getElementById('sc'),sh=document.getElementById('sh');
-  sp.textContent=sr+'%';document.getElementById('se').textContent=`Точно: ${se.toFixed(2)}% • Всего по точке ${state.tt}: ${st1}`;
-  if(sr>=92){sc.textContent='Коэф: 1,5';let m=0;while(Math.round(fv/(st1+m+1)*100)>=92&&m<500)m++;sh.textContent=`✓ Коэф. 1,5 выполнен! Запас точки: ${m} 🐌`;st(sp,sc,sh,2)}
-  else{sc.textContent='Коэф: 0,25';let nr=0,ns=0;while(st1+nr>0&&Math.round((fv+nr)/(st1+nr)*100)<92&&nr<5000)nr++;while(st1+ns>0&&(fv+ns)/(st1+ns)*100<92&&ns<5000)ns++;sh.textContent=`До 1,5 (92%): +${nr} 🚀 (окр.) или +${ns} 🚀 (строго)`;st(sp,sc,sh,0)}
-
-  // 2. tNPS (общий для точки или личный для сотрудника)
-  const tData=isStore?getStoreTnps():(state.tnps[state.cur]||{g:0,n:0,b:0});
-  const gv=tData.g,nv=tData.n,bv=tData.b;
-  const tt=gv+nv+bv,te=tt?(gv-bv)/tt*100:0,tr=Math.round(te);
-  const tp=document.getElementById('tp'),tc=document.getElementById('tc'),th=document.getElementById('th');
-  tp.textContent=tr+'%';document.getElementById('te').textContent=`Точно: ${te.toFixed(2)}% • Анкет (${isStore?'вся точка '+state.tt:state.cur}): ${tt}`;
-  if(tr>=82){tc.textContent='Коэф: 1,5';let bm=0,nm=0;while(Math.round((gv-(bv+bm+1))/(tt+bm+1)*100)>=82&&bm<500)bm++;while(Math.round((gv-bv)/(tt+nm+1)*100)>=82&&nm<500)nm++;th.textContent=`✓ Коэф. 1,5 выполнен! Запас: ${bm} 😡 или ${nm} 😐`;st(tp,tc,th,2)}
-  else if(tr>=77){tc.textContent='Коэф: 1';let n8=0;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`Коэф. 1. До 1,5 (82%): +${n8} 😊`;st(tp,tc,th,1)}
-  else{tc.textContent='Коэф: 0';let n7=0,n8=0;while(tt+n7>0&&Math.round((gv+n7-bv)/(tt+n7)*100)<77&&n7<5000)n7++;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`Коэф. 0. До 1 (77%): +${n7} 😊 • До 1,5: +${n8} 😊`;st(tp,tc,th,0)}
+  const st1=fv+sv,se=st1?fv/st1*100:100,sr=Math.round(se),sp=document.getElementById('sp'),sc=document.getElementById('sc'),sh=document.getElementById('sh');
+  sp.textContent=sr+'%';document.getElementById('se').textContent=`Точно: ${se.toFixed(2)}% • Всего: ${st1}`;
+  if(sr>=92){sc.textContent='Коэф: 1,5';let m=0;while(Math.round(fv/(st1+m+1)*100)>=92&&m<500)m++;sh.textContent=`✓ Коэф. 1,5! Запас: ${m} 🐌`;st(sp,sc,sh,2)}
+  else{sc.textContent='Коэф: 0,25';let nr=0,ns=0;while(st1+nr>0&&Math.round((fv+nr)/(st1+nr)*100)<92&&nr<5000)nr++;while(st1+ns>0&&(fv+ns)/(st1+ns)*100<92&&ns<5000)ns++;sh.textContent=`До 1,5 (92%): +${nr} 🚀 (окр.) / +${ns} 🚀`;st(sp,sc,sh,0)}
+  const td=isS?getStoreTnps():(state.tnps[state.cur]||{g:0,n:0,b:0}),gv=td.g,nv=td.n,bv=td.b,tt=gv+nv+bv,te=tt?(gv-bv)/tt*100:0,tr=Math.round(te),tp=document.getElementById('tp'),tc=document.getElementById('tc'),th=document.getElementById('th');
+  tp.textContent=tr+'%';document.getElementById('te').textContent=`Точно: ${te.toFixed(2)}% • Анкет: ${tt}`;
+  if(tr>=82){tc.textContent='Коэф: 1,5';let bm=0,nm=0;while(Math.round((gv-(bv+bm+1))/(tt+bm+1)*100)>=82&&bm<500)bm++;while(Math.round((gv-bv)/(tt+nm+1)*100)>=82&&nm<500)nm++;th.textContent=`✓ Коэф. 1,5! Запас: ${bm} 😡 / ${nm} 😐`;st(tp,tc,th,2)}
+  else if(tr>=77){tc.textContent='Коэф: 1';let n8=0;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`Коэф. 1. До 1,5: +${n8} 😊`;st(tp,tc,th,1)}
+  else{tc.textContent='Коэф: 0';let n7=0,n8=0;while(tt+n7>0&&Math.round((gv+n7-bv)/(tt+n7)*100)<77&&n7<5000)n7++;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`До 1: +${n7} 😊 • До 1,5: +${n8} 😊`;st(tp,tc,th,0)}
 }
-function zeroAll(){
-  if(!confirm('Обнулить общий SL точки и tNPS у всех сотрудников?'))return;
-  state.sl={f:0,s:0};
-  state.list.forEach(emp=>state.tnps[emp]={g:0,n:0,b:0});
-  loadVals();note('Все оценки сброшены в 0');
-}
-function svP(){localStorage.setItem('mts_store_preset_v4',JSON.stringify(state));note('Сохранено локально!')}
-function ldP(){const raw=localStorage.getItem('mts_store_preset_v4');if(!raw){note('Нет сохраненных данных');return}state=JSON.parse(raw);document.getElementById('tt').value=state.tt||'i782';renderEmps();loadVals();note('Загружено!')}
-
-document.getElementById('tt').value=state.tt||'i782';
-renderEmps();loadVals();
+function zeroAll(){if(!confirm('Сбросить в 0?'))return;state.sl={f:0,s:0};state.list.forEach(e=>state.tnps[e]={g:0,n:0,b:0});loadVals()}
+function svP(){localStorage.setItem('mts_store_preset_v4',JSON.stringify(state));note('Сохранено!')}
+function ldP(){const r=localStorage.getItem('mts_store_preset_v4');if(!r)return;state=JSON.parse(r);document.getElementById('tt').value=state.tt||'i782';renderEmps();loadVals()}
+document.getElementById('tt').value=state.tt||'i782';renderEmps();loadVals();
 document.getElementById('tt').addEventListener('input',()=>{renderEmps();loadVals()});
 ['f','s','g','n','b'].forEach(i=>document.getElementById(i).addEventListener('input',c));
-</script></body></html>
+let DS_PIN="0000";
+fetch(DB_URL+"/ds_pin.json").then(r=>r.json()).then(p=>{if(p)DS_PIN=String(p)});
+const DS_OFFICES=["F005","F041","F137","G869","I633","I782","U122","U128","U131","U142","U396","U426","U430"];
+let dsUn=false;
+(function(){
+  const m=document.createElement("div");m.id="dsModal";
+  m.style.cssText="display:none;position:fixed;inset:0;background:#F2F3F7;z-index:9999;overflow-y:auto;padding:12px;";
+  m.innerHTML='<div style="max-width:480px;margin:0 auto;padding-bottom:30px;"><div class="header"><b>Кабинет ДС • 13 точек</b><div style="display:flex;gap:6px"><button id="btnChPin" onclick="changeDSPin()" style="display:none;width:auto;background:rgba(0,0,0,0.25);color:#FFF;padding:5px 10px;border-radius:8px;font-size:12px">🔑 Пин</button><button onclick="closeDS()" style="width:auto;background:rgba(0,0,0,0.25);color:#FFF;padding:5px 10px;border-radius:8px;font-size:12px">✕ Закрыть</button></div></div><div id="dsPinBox" class="card" style="text-align:center;padding:24px 14px;"><b style="font-size:16px;">Доступ руководителя</b><div class="sub" style="margin:6px 0 14px;">Введите пин-код для просмотра</div><input type="password" id="dsPinIn" inputmode="numeric" maxlength="6" placeholder="••••" style="width:150px;text-align:center;font-size:22px;letter-spacing:6px;padding:8px;border-radius:10px;border:1px solid #E2E5EB;background:#F2F3F7;margin-bottom:12px;"><br><button class="bsv" style="width:150px;" onclick="checkDSPin()">Войти</button><div id="dsPinErr" style="color:#E30611;font-size:12px;font-weight:700;margin-top:8px;"></div></div><div id="dsBody" style="display:none;"><div class="card" style="background:#1D2023;color:#FFF;border:none;"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;opacity:0.75;">Сводный SL (13 точек)</div><div id="dsTotalSL" style="font-size:28px;font-weight:900;">0%</div></div><div style="text-align:right;"><div style="font-size:11px;opacity:0.75;">Сводный tNPS</div><div id="dsTotalTNPS" style="font-size:22px;font-weight:800;">0%</div></div></div><div id="dsTotalCounts" style="font-size:11px;opacity:0.8;margin-top:6px;"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:11px;font-weight:700;color:#626C77;background:#E2E5EB;padding:4px 8px;border-radius:6px;">👁 Только просмотр</span><button class="bld" style="width:auto;padding:6px 12px;font-size:12px;" onclick="loadDSData()">🔄 Обновить</button></div><div id="dsList"></div></div></div>';
+  document.body.appendChild(m);
+})();
+async function changeDSPin(){const p=prompt("Новый пин-код ДС (4-6 цифр):",DS_PIN);if(!p||!p.trim())return;DS_PIN=p.trim();try{await fetch(DB_URL+"/ds_pin.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(DS_PIN)});alert("Пин-код изменён на: "+DS_PIN)}catch(e){alert("Ошибка сохранения")}}
+function openDS(){document.getElementById("dsModal").style.display="block";if(dsUn)loadDSData()}
+function closeDS(){document.getElementById("dsModal").style.display="none"}
+function checkDSPin(){if(document.getElementById("dsPinIn").value.trim()===DS_PIN){dsUn=true;document.getElementById("dsPinErr").textContent="";document.getElementById("dsPinIn").value="";document.getElementById("dsPinBox").style.display="none";document.getElementById("dsBody").style.display="block";document.getElementById("btnChPin").style.display="inline-block";loadDSData()}else{document.getElementById("dsPinErr").textContent="Неверный пин-код"}}
+async function loadDSData(){
+  const listEl=document.getElementById("dsList");listEl.innerHTML='<div class="sub" style="text-align:center;padding:20px;">Загрузка...</div>';
+  try{
+    const res=await fetch(`${DB_URL}/stores_v4.json`),all=(await res.json())||{};
+    let cF=0,cS=0,cG=0,cN=0,cB=0;
+    const rows=DS_OFFICES.map(code=>{
+      const k=code.replace(/[^a-zA-Z0-9_-]/g,"_"),d=all[k]||all[k.toLowerCase()]||all[k.toUpperCase()]||{};
+      const f=+(d.sl?.f||0),s=+(d.sl?.s||0);let g=0,n=0,b=0;
+      if(d.tnps&&typeof d.tnps==="object")Object.values(d.tnps).forEach(e=>{g+=+(e.g||0);n+=+(e.n||0);b+=+(e.b||0)});
+      cF+=f;cS+=s;cG+=g;cN+=n;cB+=b;
+      const slT=f+s,slP=slT?Math.round(f/slT*100):0,tnT=g+n+b,tnP=tnT?Math.round((g-b)/tnT*100):0;
+      return{code,f,s,slT,slP,g,n,b,tnT,tnP,upd:d.upd||"нет данных"};
+    });
+    rows.sort((a,b)=>(a.slT===0?999:a.slP)-(b.slT===0?999:b.slP));listEl.innerHTML="";
+    rows.forEach(r=>{
+      const slC=r.slT===0?"#626C77":(r.slP>=92?"#00A859":"#E30611"),tnC=r.tnT===0?"#626C77":(r.tnP>=82?"#00A859":(r.tnP>=77?"#D97706":"#E30611"));
+      const card=document.createElement("div");card.className="card";card.style.borderLeft=`5px solid ${slC}`;
+      card.innerHTML=`<div class="top" style="margin-bottom:6px;"><b style="font-size:15px;">📍 Точка ${r.code}</b><span style="font-size:11px;color:#626C77;">${r.upd}</span></div><div class="g2"><div class="box" style="text-align:left;padding:8px 10px;"><div style="font-size:11px;color:#626C77;font-weight:700;">SL (92%)</div><div style="font-size:20px;font-weight:900;color:${slC};margin:2px 0;">${r.slT?r.slP+"%":"—"}</div><div style="font-size:12px;">🚀 <b>${r.f}</b> &nbsp; 🐌 <b>${r.s}</b></div></div><div class="box" style="text-align:left;padding:8px 10px;"><div style="font-size:11px;color:#626C77;font-weight:700;">tNPS (77/82%)</div><div style="font-size:20px;font-weight:900;color:${tnC};margin:2px 0;">${r.tnT?r.tnP+"%":"—"}</div><div style="font-size:12px;">😊 <b>${r.g}</b> &nbsp; 😐 <b>${r.n}</b> &nbsp; 😡 <b>${r.b}</b></div></div></div>`;
+      listEl.appendChild(card);
+    });
+    const tS=(cF+cS)?Math.round(cF/(cF+cS)*100):0,tT=(cG+cN+cB)?Math.round((cG-cB)/(cG+cN+cB)*100):0;
+    document.getElementById("dsTotalSL").textContent=tS+"%";document.getElementById("dsTotalSL").style.color=tS>=92?"#00E676":"#FF5252";
+    document.getElementById("dsTotalTNPS").textContent=tT+"%";document.getElementById("dsTotalCounts").textContent=`Куст: 🚀 ${cF} / 🐌 ${cS} • 😊 ${cG} / 😐 ${cN} / 😡 ${cB}`;
+  }catch(e){listEl.innerHTML='<div style="color:#E30611;text-align:center;padding:20px;font-weight:700;">Ошибка загрузки</div>'}
+}
+</script>
+</body>
+</html>
