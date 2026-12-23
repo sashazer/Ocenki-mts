@@ -1,0 +1,14 @@
+<vector xmlns:android="http://android.com"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Белый скруглённый квадрат в стиле МТС -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26h40c4.4,0 8,3.6 8,8v40c0,4.4 -3.6,8 -8,8H34c-4.4,0 -8,-3.6 -8,-8V34C26,29.6 29.6,26 34,26z"/>
+    <!-- Красная звезда оценки (5 баллов) внутри белого квадрата -->
+    <path
+        android:fillColor="#FF0032"
+        android:pathData="M54,35l5.1,10.3l11.4,1.7l-8.2,8l1.9,11.4L54,61l-10.2,5.4l1.9,-11.4l-8.2,-8l11.4,-1.7z"/>
+</vector>
