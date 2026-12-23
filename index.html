@@ -3,80 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#E30611">
+<meta name="theme-color" content="#FF0032">
 <title>МТС • Контроль KPI</title>
 <style>
-:root{--bg:#F2F3F7;--card:#FFFFFF;--text:#1D2023;--muted:#626C77;--mts:#E30611;--border:#E2E5EB}
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--bg:#F2F3F7;--card:#FFFFFF;--text:#1D2023;--muted:#6E7782;--mts:#FF0032;--mts-dark:#D6002A;--border:#E6E8EE;--green:#00B956;--orange:#FF9900}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;padding:12px;background:var(--bg);color:var(--text);display:flex;justify-content:center}
-.c{width:100%;max-width:480px}
-.header{background:var(--mts);color:#FFF;padding:14px 16px;border-radius:16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(227,6,17,0.2)}
-.header b{font-size:17px;letter-spacing:0.3px}
-.header span{font-size:11px;background:rgba(255,255,255,0.2);padding:3px 8px;border-radius:6px;font-weight:700}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid var(--border)}
-.emp-card{border:1.5px solid #F9C6C9;background:#FFFDFD}
-.row-in{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.row-in label{font-size:13px;font-weight:700;color:var(--muted);min-width:85px}
-.row-in input,.row-in select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text);font-size:15px;font-weight:700;outline:none}
-.emp-bar{display:flex;gap:5px;width:100%}
-.emp-btn{width:36px;min-width:36px;margin:0;padding:0;font-size:15px;background:var(--bg);border:1px solid var(--border);color:var(--text)}
+.c{width:100%;max-width:480px;padding-bottom:24px}
+.header{background:linear-gradient(135deg,#FF0032 0%,#D9002B 100%);color:#FFF;padding:16px 18px;border-radius:20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 20px rgba(255,0,50,0.22)}
+.brand{display:flex;align-items:center;gap:10px}
+.mts-logo{background:#FFF;color:var(--mts);font-weight:900;font-size:13px;letter-spacing:0.5px;padding:5px 8px;border-radius:8px;line-height:1}
+.header b{font-size:17px;font-weight:800;letter-spacing:-0.2px}
+.pill-tag{font-size:11px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:20px;font-weight:700}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(29,32,35,0.05);border:1px solid rgba(230,232,238,0.8)}
+.emp-card{border:1.5px solid #FFD6DE;background:linear-gradient(180deg,#FFFFFF 0%,#FFF9FA 100%)}
+.row-in{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.row-in label{font-size:13px;font-weight:700;color:var(--muted);min-width:78px}
+.row-in input,.row-in select{width:100%;background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;color:var(--text);font-size:15px;font-weight:700;outline:none;transition:0.15s}
+.row-in input:focus,.row-in select:focus{background:#FFF;border-color:var(--mts)}
+.emp-bar{display:flex;gap:6px;width:100%}
+.emp-btn{width:38px;min-width:38px;margin:0;padding:0;font-size:15px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:12px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.badge{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800}
-.big{font-size:36px;font-weight:900;margin:4px 0;letter-spacing:-0.5px}
-.sub{font-size:12px;color:var(--muted)}
-.hint{padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600;margin:8px 0 10px;line-height:1.35}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.top b{font-size:15px;font-weight:800}
+.badge{padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800}
+.big{font-size:40px;font-weight:900;margin:4px 0;letter-spacing:-1px;line-height:1.1}
+.sub{font-size:12px;color:var(--muted);font-weight:500}
+.hint{padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700;margin:10px 0 12px;line-height:1.35}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:7px;text-align:center}
-.box input{width:54px;background:transparent;border:none;color:var(--text);font-size:19px;font-weight:800;text-align:center;outline:none}
-.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-button{border:none;border-radius:10px;padding:9px 4px;font-size:13px;font-weight:800;width:100%;cursor:pointer}
-button:disabled{opacity:0.35}
-.m-btn{background:#FFFFFF;color:var(--muted);border:1px solid var(--border)}
-.bg{background:#E6F7EF;color:#007A40;border:1px solid #B7EBD2}
-.by{background:#FEF6E6;color:#B45309;border:1px solid #FDE3B0}
-.br{background:#FDECEC;color:var(--mts);border:1px solid #F9C6C9}
-.bcl{background:var(--mts);color:#FFF;padding:11px}
-.bld{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:11px}
-.bsv{background:#1D2023;color:#FFF;padding:11px}
-.msg{text-align:center;font-size:12px;font-weight:700;color:var(--mts);min-height:18px;margin-top:6px}
+.box{background:var(--bg);border-radius:16px;padding:10px 8px;text-align:center}
+.box input{width:56px;background:transparent;border:none;color:var(--text);font-size:20px;font-weight:900;text-align:center;outline:none}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+button{border:none;border-radius:12px;padding:10px 6px;font-size:13px;font-weight:800;width:100%;cursor:pointer;transition:transform 0.1s,opacity 0.15s}
+button:active{transform:scale(0.97)}
+button:disabled{opacity:0.35;transform:none}
+.m-btn{background:#FFFFFF;color:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.bg{background:#E3F9ED;color:#008A40}
+.by{background:#FFF3DC;color:#B86200}
+.br{background:#FFE5EA;color:var(--mts)}
+.bcl{background:var(--mts);color:#FFF;padding:12px;box-shadow:0 4px 12px rgba(255,0,50,0.2)}
+.bld{background:var(--bg);color:var(--text);padding:12px}
+.bsv{background:var(--text);color:#FFF;padding:12px}
+.msg{text-align:center;font-size:12px;font-weight:700;color:var(--mts);min-height:18px;margin-top:8px}
 </style>
 </head>
 <body>
 <div class="c">
-<div class="header"><b>МТС • Контроль KPI</b><div style="display:flex;gap:6px;align-items:center"><span>SL / tNPS</span><button onclick="openDS()" style="width:auto;background:#1D2023;color:#FFF;padding:4px 10px;border-radius:6px;font-size:11px">📊 ДС</button></div></div>
+<div class="header">
+  <div class="brand"><div class="mts-logo">МТС</div><b>Контроль KPI</b></div>
+  <span class="pill-tag">SL • tNPS</span>
+</div>
+
 <div class="card">
-<div class="row-in"><label>📍 Точка:</label><input type="text" id="tt" value="i782" placeholder="i782"></div>
-<div class="g2"><button class="bcl" onclick="pushCloud()">☁️ В облако</button><button class="bld" onclick="pullCloud()">🔄 Из облака</button></div>
+  <div class="row-in">
+    <label>📍 Точка:</label>
+    <input type="text" id="tt" value="I782" placeholder="I782">
+    <button onclick="openDS()" style="width:auto;min-width:74px;background:#1D2023;color:#FFF;padding:10px 12px;font-size:12px">📊 ДС</button>
+  </div>
+  <div class="g2">
+    <button class="bcl" onclick="pushCloud()">☁️ В облако</button>
+    <button class="bld" onclick="pullCloud()">🔄 Из облака</button>
+  </div>
 </div>
+
 <div class="card">
-<div class="top"><b>Общий SL магазина (92%)</b><span class="badge" id="sc">Коэф: 0,25</span></div>
-<div class="big" id="sp">86%</div><div class="sub" id="se"></div><div class="hint" id="sh"></div>
-<div class="g2">
-<div class="box">🚀 <input type="number" id="f" value="12"><div class="pm"><button class="m-btn" onclick="a('f',-1)">-1</button><button class="bg" onclick="a('f',1)">+1</button></div></div>
-<div class="box">🐌 <input type="number" id="s" value="2"><div class="pm"><button class="m-btn" onclick="a('s',-1)">-1</button><button class="br" onclick="a('s',1)">+1</button></div></div>
+  <div class="top"><b>Общий SL салона (92%)</b><span class="badge" id="sc">Коэф: 0,25</span></div>
+  <div class="big" id="sp">86%</div>
+  <div class="sub" id="se"></div>
+  <div class="hint" id="sh"></div>
+  <div class="g2">
+    <div class="box">🚀 <input type="number" id="f" value="12"><div class="pm"><button class="m-btn" onclick="a('f',-1)">−1</button><button class="bg" onclick="a('f',1)">+1</button></div></div>
+    <div class="box">🐌 <input type="number" id="s" value="2"><div class="pm"><button class="m-btn" onclick="a('s',-1)">−1</button><button class="br" onclick="a('s',1)">+1</button></div></div>
+  </div>
 </div>
-</div>
+
 <div class="card emp-card">
-<div class="row-in"><label>👤 Профиль:</label><div class="emp-bar"><select id="emp" onchange="switchEmp()"></select><button class="emp-btn" id="btnRen" onclick="renEmp()">✎</button><button class="emp-btn" onclick="addEmp()">+</button><button class="emp-btn" id="btnDel" onclick="delEmp()">✕</button></div></div>
-<div class="top"><b id="tnpsTitle">Общий tNPS точки (77% / 82%)</b><span class="badge" id="tc">Коэф: 1,5</span></div>
-<div class="big" id="tp">87%</div><div class="sub" id="te"></div><div class="hint" id="th"></div>
+  <div class="row-in">
+    <label>👤 Профиль:</label>
+    <div class="emp-bar">
+      <select id="emp" onchange="switchEmp()"></select>
+      <button class="emp-btn" id="btnRen" onclick="renEmp()">✎</button>
+      <button class="emp-btn" onclick="addEmp()">+</button>
+      <button class="emp-btn" id="btnDel" onclick="delEmp()">✕</button>
+    </div>
+  </div>
+  <div class="top"><b id="tnpsTitle">Общий tNPS точки (77% / 82%)</b><span class="badge" id="tc">Коэф: 1,5</span></div>
+  <div class="big" id="tp">87%</div>
+  <div class="sub" id="te"></div>
+  <div class="hint" id="th"></div>
+  <div class="g3">
+    <div class="box">😊 <input type="number" id="g" value="14"><div class="pm"><button class="m-btn t-btn" onclick="a('g',-1)">−1</button><button class="bg t-btn" onclick="a('g',1)">+1</button></div></div>
+    <div class="box">😐 <input type="number" id="n" value="0"><div class="pm"><button class="m-btn t-btn" onclick="a('n',-1)">−1</button><button class="by t-btn" onclick="a('n',1)">+1</button></div></div>
+    <div class="box">😡 <input type="number" id="b" value="1"><div class="pm"><button class="m-btn t-btn" onclick="a('b',-1)">−1</button><button class="br t-btn" onclick="a('b',1)">+1</button></div></div>
+  </div>
+</div>
+
 <div class="g3">
-<div class="box">😊 <input type="number" id="g" value="14"><div class="pm"><button class="m-btn t-btn" onclick="a('g',-1)">-1</button><button class="bg t-btn" onclick="a('g',1)">+1</button></div></div>
-<div class="box">😐 <input type="number" id="n" value="0"><div class="pm"><button class="m-btn t-btn" onclick="a('n',-1)">-1</button><button class="by t-btn" onclick="a('n',1)">+1</button></div></div>
-<div class="box">😡 <input type="number" id="b" value="1"><div class="pm"><button class="m-btn t-btn" onclick="a('b',-1)">-1</button><button class="br t-btn" onclick="a('b',1)">+1</button></div></div>
+  <button class="bsv" onclick="svP()">💾 Сохранить</button>
+  <button class="bld" onclick="ldP()">📂 Загрузить</button>
+  <button class="br" style="padding:12px" onclick="zeroAll()">🗑 В ноль</button>
 </div>
-</div>
-<div class="g3"><button class="bsv" onclick="svP()">💾 Сохранить</button><button class="bld" onclick="ldP()">📂 Загрузить</button><button class="br" style="padding:11px" onclick="zeroAll()">🗑 Сброс в 0</button></div>
 <div class="msg" id="msg"></div>
 </div>
 <script>
 const DB_URL="https://"+"kpi-tracker-"+"e63f2-default-rtdb"+".firebaseio.com";
 const STORE_KEY="__STORE__";
-let state=JSON.parse(localStorage.getItem('mts_store_v4')||'null')||{tt:'i782',sl:{f:12,s:2},cur:STORE_KEY,list:['Сотрудник 1','Сотрудник 2'],tnps:{'Сотрудник 1':{g:14,n:0,b:1},'Сотрудник 2':{g:0,n:0,b:0}}};
+let state=JSON.parse(localStorage.getItem('mts_store_v4')||'null')||{tt:'I782',sl:{f:12,s:2},cur:STORE_KEY,list:['Сотрудник 1','Сотрудник 2'],tnps:{'Сотрудник 1':{g:14,n:0,b:1},'Сотрудник 2':{g:0,n:0,b:0}}};
 function renderEmps(){
   const sel=document.getElementById('emp');sel.innerHTML='';
-  const sn=document.getElementById('tt').value.trim()||'i782';
+  const sn=document.getElementById('tt').value.trim()||'I782';
   const os=document.createElement('option');os.value=STORE_KEY;os.textContent='🏪 Точка '+sn+' (общий)';
   if(state.cur===STORE_KEY)os.selected=true;sel.appendChild(os);
   state.list.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;if(name===state.cur)o.selected=true;sel.appendChild(o)});
@@ -84,7 +119,7 @@ function renderEmps(){
 function getStoreTnps(){let g=0,n=0,b=0;state.list.forEach(name=>{const d=state.tnps[name]||{};g+=(+d.g||0);n+=(+d.n||0);b+=(+d.b||0)});return{g,n,b}}
 function loadVals(){
   document.getElementById('f').value=state.sl.f??0;document.getElementById('s').value=state.sl.s??0;
-  const isS=(state.cur===STORE_KEY),sn=document.getElementById('tt').value.trim()||'i782';
+  const isS=(state.cur===STORE_KEY),sn=document.getElementById('tt').value.trim()||'I782';
   document.getElementById('btnRen').disabled=isS;document.getElementById('btnDel').disabled=isS;
   document.getElementById('tnpsTitle').textContent=isS?`Общий tNPS точки ${sn} (77% / 82%)`:'Личный tNPS: '+state.cur;
   document.querySelectorAll('.t-btn').forEach(btn=>btn.disabled=isS);
@@ -98,29 +133,29 @@ function addEmp(){const n=prompt('Имя сотрудника:');if(!n||!n.trim(
 function delEmp(){if(state.cur===STORE_KEY)return;if(!confirm('Удалить '+state.cur+'?'))return;delete state.tnps[state.cur];state.list=state.list.filter(x=>x!==state.cur);state.cur=STORE_KEY;renderEmps();loadVals()}
 function a(id,d){if(state.cur===STORE_KEY&&['g','n','b'].includes(id))return;const e=document.getElementById(id);e.value=Math.max(0,(+e.value||0)+d);c()}
 function note(t){const m=document.getElementById('msg');m.textContent=t;setTimeout(()=>m.textContent='',3000)}
-function st(p,b,h,ok){if(ok==2){p.style.color='#00A859';b.style.background=h.style.background='#E6F7EF';b.style.color=h.style.color='#007A40'}else if(ok==1){p.style.color='#D97706';b.style.background=h.style.background='#FEF6E6';b.style.color=h.style.color='#B45309'}else{p.style.color='#E30611';b.style.background=h.style.background='#FDECEC';b.style.color=h.style.color='#B8000A'}}
-function getUrl(){const t=(document.getElementById('tt').value.trim()||'i782').replace(/[^a-zA-Z0-9_-]/g,'_');return `${DB_URL}/stores_v4/${t}.json`}
-async function pushCloud(){note('Отправка...');try{const r=await fetch(getUrl(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({sl:state.sl,list:state.list,tnps:state.tnps,upd:new Date().toLocaleString()})});note(r.ok?'☁️ Сохранено!':'Ошибка: '+r.status)}catch(e){note('Ошибка сети')}}
-async function pullCloud(){note('Загрузка...');try{const r=await fetch(getUrl());const d=await r.json();if(!d||!d.list){note('Нет данных');return}state.sl=d.sl||{f:0,s:0};state.list=d.list;state.tnps=d.tnps||{};if(state.cur!==STORE_KEY&&!state.list.includes(state.cur))state.cur=STORE_KEY;renderEmps();loadVals();note('🔄 Обновлено')}catch(e){note('Ошибка загрузки')}}
+function st(p,b,h,ok){if(ok==2){p.style.color='#00B956';b.style.background=h.style.background='#E3F9ED';b.style.color=h.style.color='#008A40'}else if(ok==1){p.style.color='#E67E00';b.style.background=h.style.background='#FFF3DC';b.style.color=h.style.color='#B86200'}else{p.style.color='#FF0032';b.style.background=h.style.background='#FFE5EA';b.style.color=h.style.color='#D6002A'}}
+function getUrl(){const t=(document.getElementById('tt').value.trim()||'I782').toUpperCase().replace(/[^A-Z0-9_-]/g,'_');return `${DB_URL}/stores_v4/${t}.json`}
+async function pushCloud(){note('Отправка...');try{const r=await fetch(getUrl(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({sl:state.sl,list:state.list,tnps:state.tnps,upd:new Date().toLocaleString()})});note(r.ok?'☁️ Сохранено в облаке!':'Ошибка: '+r.status)}catch(e){note('Ошибка сети')}}
+async function pullCloud(){note('Загрузка...');try{const rawT=(document.getElementById('tt').value.trim()||'I782').replace(/[^a-zA-Z0-9_-]/g,'_');const r=await fetch(`${DB_URL}/stores_v4.json`);const all=(await r.json())||{};const d=all[rawT]||all[rawT.toUpperCase()]||all[rawT.toLowerCase()];if(!d||!d.list){note('Нет данных в облаке');return}state.sl=d.sl||{f:0,s:0};state.list=d.list;state.tnps=d.tnps||{};if(state.cur!==STORE_KEY&&!state.list.includes(state.cur))state.cur=STORE_KEY;renderEmps();loadVals();note('🔄 Обновлено ('+(d.upd||'')+')')}catch(e){note('Ошибка загрузки')}}
 function c(){
-  state.tt=document.getElementById('tt').value.trim()||'i782';renderEmps();
+  state.tt=document.getElementById('tt').value.trim()||'I782';renderEmps();
   const fv=+document.getElementById('f').value||0,sv=+document.getElementById('s').value||0;state.sl={f:fv,s:sv};
   const isS=(state.cur===STORE_KEY);if(!isS)state.tnps[state.cur]={g:+document.getElementById('g').value||0,n:+document.getElementById('n').value||0,b:+document.getElementById('b').value||0};
   localStorage.setItem('mts_store_v4',JSON.stringify(state));
   const st1=fv+sv,se=st1?fv/st1*100:100,sr=Math.round(se),sp=document.getElementById('sp'),sc=document.getElementById('sc'),sh=document.getElementById('sh');
   sp.textContent=sr+'%';document.getElementById('se').textContent=`Точно: ${se.toFixed(2)}% • Всего: ${st1}`;
-  if(sr>=92){sc.textContent='Коэф: 1,5';let m=0;while(Math.round(fv/(st1+m+1)*100)>=92&&m<500)m++;sh.textContent=`✓ Коэф. 1,5! Запас: ${m} 🐌`;st(sp,sc,sh,2)}
-  else{sc.textContent='Коэф: 0,25';let nr=0,ns=0;while(st1+nr>0&&Math.round((fv+nr)/(st1+nr)*100)<92&&nr<5000)nr++;while(st1+ns>0&&(fv+ns)/(st1+ns)*100<92&&ns<5000)ns++;sh.textContent=`До 1,5 (92%): +${nr} 🚀 (окр.) / +${ns} 🚀`;st(sp,sc,sh,0)}
+  if(sr>=92){sc.textContent='Коэф: 1,5';let m=0;while(Math.round(fv/(st1+m+1)*100)>=92&&m<500)m++;sh.textContent=`✓ Коэф. 1,5 выполнен! Запас: ${m} 🐌`;st(sp,sc,sh,2)}
+  else{sc.textContent='Коэф: 0,25';let nr=0,ns=0;while(st1+nr>0&&Math.round((fv+nr)/(st1+nr)*100)<92&&nr<5000)nr++;while(st1+ns>0&&(fv+ns)/(st1+ns)*100<92&&ns<5000)ns++;sh.textContent=`До 1,5 (92%): +${nr} 🚀 (окр.) / +${ns} 🚀 (строго)`;st(sp,sc,sh,0)}
   const td=isS?getStoreTnps():(state.tnps[state.cur]||{g:0,n:0,b:0}),gv=td.g,nv=td.n,bv=td.b,tt=gv+nv+bv,te=tt?(gv-bv)/tt*100:0,tr=Math.round(te),tp=document.getElementById('tp'),tc=document.getElementById('tc'),th=document.getElementById('th');
   tp.textContent=tr+'%';document.getElementById('te').textContent=`Точно: ${te.toFixed(2)}% • Анкет: ${tt}`;
-  if(tr>=82){tc.textContent='Коэф: 1,5';let bm=0,nm=0;while(Math.round((gv-(bv+bm+1))/(tt+bm+1)*100)>=82&&bm<500)bm++;while(Math.round((gv-bv)/(tt+nm+1)*100)>=82&&nm<500)nm++;th.textContent=`✓ Коэф. 1,5! Запас: ${bm} 😡 / ${nm} 😐`;st(tp,tc,th,2)}
-  else if(tr>=77){tc.textContent='Коэф: 1';let n8=0;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`Коэф. 1. До 1,5: +${n8} 😊`;st(tp,tc,th,1)}
-  else{tc.textContent='Коэф: 0';let n7=0,n8=0;while(tt+n7>0&&Math.round((gv+n7-bv)/(tt+n7)*100)<77&&n7<5000)n7++;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`До 1: +${n7} 😊 • До 1,5: +${n8} 😊`;st(tp,tc,th,0)}
+  if(tr>=82){tc.textContent='Коэф: 1,5';let bm=0,nm=0;while(Math.round((gv-(bv+bm+1))/(tt+bm+1)*100)>=82&&bm<500)bm++;while(Math.round((gv-bv)/(tt+nm+1)*100)>=82&&nm<500)nm++;th.textContent=`✓ Коэф. 1,5 выполнен! Запас: ${bm} 😡 / ${nm} 😐`;st(tp,tc,th,2)}
+  else if(tr>=77){tc.textContent='Коэф: 1';let n8=0;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`Коэф. 1. До 1,5 (82%): +${n8} 😊`;st(tp,tc,th,1)}
+  else{tc.textContent='Коэф: 0';let n7=0,n8=0;while(tt+n7>0&&Math.round((gv+n7-bv)/(tt+n7)*100)<77&&n7<5000)n7++;while(tt+n8>0&&Math.round((gv+n8-bv)/(tt+n8)*100)<82&&n8<5000)n8++;th.textContent=`До 1 (77%): +${n7} 😊 • До 1,5 (82%): +${n8} 😊`;st(tp,tc,th,0)}
 }
-function zeroAll(){if(!confirm('Сбросить в 0?'))return;state.sl={f:0,s:0};state.list.forEach(e=>state.tnps[e]={g:0,n:0,b:0});loadVals()}
-function svP(){localStorage.setItem('mts_store_preset_v4',JSON.stringify(state));note('Сохранено!')}
-function ldP(){const r=localStorage.getItem('mts_store_preset_v4');if(!r)return;state=JSON.parse(r);document.getElementById('tt').value=state.tt||'i782';renderEmps();loadVals()}
-document.getElementById('tt').value=state.tt||'i782';renderEmps();loadVals();
+function zeroAll(){if(!confirm('Сбросить оценки в 0?'))return;state.sl={f:0,s:0};state.list.forEach(e=>state.tnps[e]={g:0,n:0,b:0});loadVals()}
+function svP(){localStorage.setItem('mts_store_preset_v4',JSON.stringify(state));note('Сохранено локально!')}
+function ldP(){const r=localStorage.getItem('mts_store_preset_v4');if(!r)return;state=JSON.parse(r);document.getElementById('tt').value=state.tt||'I782';renderEmps();loadVals()}
+document.getElementById('tt').value=state.tt||'I782';renderEmps();loadVals();
 document.getElementById('tt').addEventListener('input',()=>{renderEmps();loadVals()});
 ['f','s','g','n','b'].forEach(i=>document.getElementById(i).addEventListener('input',c));
 let DS_PIN="0000";
@@ -130,7 +165,7 @@ let dsUn=false;
 (function(){
   const m=document.createElement("div");m.id="dsModal";
   m.style.cssText="display:none;position:fixed;inset:0;background:#F2F3F7;z-index:9999;overflow-y:auto;padding:12px;";
-  m.innerHTML='<div style="max-width:480px;margin:0 auto;padding-bottom:30px;"><div class="header"><b>Кабинет ДС • 13 точек</b><div style="display:flex;gap:6px"><button id="btnChPin" onclick="changeDSPin()" style="display:none;width:auto;background:rgba(0,0,0,0.25);color:#FFF;padding:5px 10px;border-radius:8px;font-size:12px">🔑 Пин</button><button onclick="closeDS()" style="width:auto;background:rgba(0,0,0,0.25);color:#FFF;padding:5px 10px;border-radius:8px;font-size:12px">✕ Закрыть</button></div></div><div id="dsPinBox" class="card" style="text-align:center;padding:24px 14px;"><b style="font-size:16px;">Доступ руководителя</b><div class="sub" style="margin:6px 0 14px;">Введите пин-код для просмотра</div><input type="password" id="dsPinIn" inputmode="numeric" maxlength="6" placeholder="••••" style="width:150px;text-align:center;font-size:22px;letter-spacing:6px;padding:8px;border-radius:10px;border:1px solid #E2E5EB;background:#F2F3F7;margin-bottom:12px;"><br><button class="bsv" style="width:150px;" onclick="checkDSPin()">Войти</button><div id="dsPinErr" style="color:#E30611;font-size:12px;font-weight:700;margin-top:8px;"></div></div><div id="dsBody" style="display:none;"><div class="card" style="background:#1D2023;color:#FFF;border:none;"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;opacity:0.75;">Сводный SL (13 точек)</div><div id="dsTotalSL" style="font-size:28px;font-weight:900;">0%</div></div><div style="text-align:right;"><div style="font-size:11px;opacity:0.75;">Сводный tNPS</div><div id="dsTotalTNPS" style="font-size:22px;font-weight:800;">0%</div></div></div><div id="dsTotalCounts" style="font-size:11px;opacity:0.8;margin-top:6px;"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:11px;font-weight:700;color:#626C77;background:#E2E5EB;padding:4px 8px;border-radius:6px;">👁 Только просмотр</span><button class="bld" style="width:auto;padding:6px 12px;font-size:12px;" onclick="loadDSData()">🔄 Обновить</button></div><div id="dsList"></div></div></div>';
+  m.innerHTML='<div style="max-width:480px;margin:0 auto;padding-bottom:30px;"><div class="header"><div class="brand"><div class="mts-logo">МТС</div><b>Кабинет ДС • 13 точек</b></div><div style="display:flex;gap:6px"><button id="btnChPin" onclick="changeDSPin()" style="display:none;width:auto;background:rgba(0,0,0,0.25);color:#FFF;padding:6px 10px;border-radius:10px;font-size:12px">🔑 Пин</button><button onclick="closeDS()" style="width:auto;background:rgba(0,0,0,0.25);color:#FFF;padding:6px 10px;border-radius:10px;font-size:12px">✕ Закрыть</button></div></div><div id="dsPinBox" class="card" style="text-align:center;padding:28px 16px;"><b style="font-size:17px;">Доступ руководителя</b><div class="sub" style="margin:6px 0 16px;">Введите пин-код для просмотра сводки по салонам</div><input type="password" id="dsPinIn" inputmode="numeric" maxlength="6" placeholder="••••" style="width:160px;text-align:center;font-size:24px;letter-spacing:8px;padding:10px;border-radius:14px;border:1.5px solid #E6E8EE;background:#F2F3F7;margin-bottom:14px;"><br><button class="bcl" style="width:160px;" onclick="checkDSPin()">Войти</button><div id="dsPinErr" style="color:#FF0032;font-size:12px;font-weight:700;margin-top:10px;"></div></div><div id="dsBody" style="display:none;"><div class="card" style="background:linear-gradient(135deg,#1D2023 0%,#2C3137 100%);color:#FFF;border:none;"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;opacity:0.75;">Сводный SL (13 точек)</div><div id="dsTotalSL" style="font-size:32px;font-weight:900;">0%</div></div><div style="text-align:right;"><div style="font-size:11px;opacity:0.75;">Сводный tNPS куста</div><div id="dsTotalTNPS" style="font-size:24px;font-weight:800;">0%</div></div></div><div id="dsTotalCounts" style="font-size:11px;opacity:0.8;margin-top:8px;"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:11px;font-weight:700;color:#6E7782;background:#E6E8EE;padding:5px 10px;border-radius:20px;">👁 Только просмотр</span><button class="bld" style="width:auto;padding:7px 14px;font-size:12px;background:#FFF;" onclick="loadDSData()">🔄 Обновить</button></div><div id="dsList"></div></div></div>';
   document.body.appendChild(m);
 })();
 async function changeDSPin(){const p=prompt("Новый пин-код ДС (4-6 цифр):",DS_PIN);if(!p||!p.trim())return;DS_PIN=p.trim();try{await fetch(DB_URL+"/ds_pin.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(DS_PIN)});alert("Пин-код изменён на: "+DS_PIN)}catch(e){alert("Ошибка сохранения")}}
@@ -138,7 +173,7 @@ function openDS(){document.getElementById("dsModal").style.display="block";if(ds
 function closeDS(){document.getElementById("dsModal").style.display="none"}
 function checkDSPin(){if(document.getElementById("dsPinIn").value.trim()===DS_PIN){dsUn=true;document.getElementById("dsPinErr").textContent="";document.getElementById("dsPinIn").value="";document.getElementById("dsPinBox").style.display="none";document.getElementById("dsBody").style.display="block";document.getElementById("btnChPin").style.display="inline-block";loadDSData()}else{document.getElementById("dsPinErr").textContent="Неверный пин-код"}}
 async function loadDSData(){
-  const listEl=document.getElementById("dsList");listEl.innerHTML='<div class="sub" style="text-align:center;padding:20px;">Загрузка...</div>';
+  const listEl=document.getElementById("dsList");listEl.innerHTML='<div class="sub" style="text-align:center;padding:20px;">Загрузка данных...</div>';
   try{
     const res=await fetch(`${DB_URL}/stores_v4.json`),all=(await res.json())||{};
     let cF=0,cS=0,cG=0,cN=0,cB=0;
@@ -152,15 +187,15 @@ async function loadDSData(){
     });
     rows.sort((a,b)=>(a.slT===0?999:a.slP)-(b.slT===0?999:b.slP));listEl.innerHTML="";
     rows.forEach(r=>{
-      const slC=r.slT===0?"#626C77":(r.slP>=92?"#00A859":"#E30611"),tnC=r.tnT===0?"#626C77":(r.tnP>=82?"#00A859":(r.tnP>=77?"#D97706":"#E30611"));
+      const slC=r.slT===0?"#6E7782":(r.slP>=92?"#00B956":"#FF0032"),tnC=r.tnT===0?"#6E7782":(r.tnP>=82?"#00B956":(r.tnP>=77?"#E67E00":"#FF0032"));
       const card=document.createElement("div");card.className="card";card.style.borderLeft=`5px solid ${slC}`;
-      card.innerHTML=`<div class="top" style="margin-bottom:6px;"><b style="font-size:15px;">📍 Точка ${r.code}</b><span style="font-size:11px;color:#626C77;">${r.upd}</span></div><div class="g2"><div class="box" style="text-align:left;padding:8px 10px;"><div style="font-size:11px;color:#626C77;font-weight:700;">SL (92%)</div><div style="font-size:20px;font-weight:900;color:${slC};margin:2px 0;">${r.slT?r.slP+"%":"—"}</div><div style="font-size:12px;">🚀 <b>${r.f}</b> &nbsp; 🐌 <b>${r.s}</b></div></div><div class="box" style="text-align:left;padding:8px 10px;"><div style="font-size:11px;color:#626C77;font-weight:700;">tNPS (77/82%)</div><div style="font-size:20px;font-weight:900;color:${tnC};margin:2px 0;">${r.tnT?r.tnP+"%":"—"}</div><div style="font-size:12px;">😊 <b>${r.g}</b> &nbsp; 😐 <b>${r.n}</b> &nbsp; 😡 <b>${r.b}</b></div></div></div>`;
+      card.innerHTML=`<div class="top" style="margin-bottom:8px;"><b style="font-size:15px;">📍 Точка ${r.code}</b><span style="font-size:11px;color:#6E7782;">${r.upd}</span></div><div class="g2"><div class="box" style="text-align:left;padding:10px 12px;"><div style="font-size:11px;color:#6E7782;font-weight:700;">SL (цель 92%)</div><div style="font-size:22px;font-weight:900;color:${slC};margin:2px 0;">${r.slT?r.slP+"%":"—"}</div><div style="font-size:12px;">🚀 <b>${r.f}</b> &nbsp; 🐌 <b>${r.s}</b></div></div><div class="box" style="text-align:left;padding:10px 12px;"><div style="font-size:11px;color:#6E7782;font-weight:700;">tNPS (77 / 82%)</div><div style="font-size:22px;font-weight:900;color:${tnC};margin:2px 0;">${r.tnT?r.tnP+"%":"—"}</div><div style="font-size:12px;">😊 <b>${r.g}</b> &nbsp; 😐 <b>${r.n}</b> &nbsp; 😡 <b>${r.b}</b></div></div></div>`;
       listEl.appendChild(card);
     });
     const tS=(cF+cS)?Math.round(cF/(cF+cS)*100):0,tT=(cG+cN+cB)?Math.round((cG-cB)/(cG+cN+cB)*100):0;
-    document.getElementById("dsTotalSL").textContent=tS+"%";document.getElementById("dsTotalSL").style.color=tS>=92?"#00E676":"#FF5252";
+    document.getElementById("dsTotalSL").textContent=tS+"%";document.getElementById("dsTotalSL").style.color=tS>=92?"#00E676":"#FF3B5C";
     document.getElementById("dsTotalTNPS").textContent=tT+"%";document.getElementById("dsTotalCounts").textContent=`Куст: 🚀 ${cF} / 🐌 ${cS} • 😊 ${cG} / 😐 ${cN} / 😡 ${cB}`;
-  }catch(e){listEl.innerHTML='<div style="color:#E30611;text-align:center;padding:20px;font-weight:700;">Ошибка загрузки</div>'}
+  }catch(e){listEl.innerHTML='<div style="color:#FF0032;text-align:center;padding:20px;font-weight:700;">Ошибка загрузки</div>'}
 }
 </script>
 </body>
