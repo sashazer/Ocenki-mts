@@ -197,6 +197,32 @@ async function loadDSData(){
     document.getElementById("dsTotalTNPS").textContent=tT+"%";document.getElementById("dsTotalCounts").textContent=`Куст: 🚀 ${cF} / 🐌 ${cS} • 😊 ${cG} / 😐 ${cN} / 😡 ${cB}`;
   }catch(e){listEl.innerHTML='<div style="color:#FF0032;text-align:center;padding:20px;font-weight:700;">Ошибка загрузки</div>'}
 }
+
+
+
+(function(){
+  const dlg=document.createElement("div");dlg.id="mtsDlg";
+  dlg.style.cssText="display:none;position:fixed;inset:0;background:rgba(29,32,35,0.6);z-index:20000;align-items:center;justify-content:center;padding:16px;";
+  dlg.innerHTML='<div class="card" style="width:100%;max-width:340px;margin:0;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,0.25);"><b id="dlgTitle" style="font-size:16px;display:block;margin-bottom:8px;"></b><div id="dlgMsg" class="sub" style="margin-bottom:12px;"></div><input type="text" id="dlgIn" style="display:none;width:100%;background:#F2F3F7;border:1.5px solid #E6E8EE;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:700;margin-bottom:14px;outline:none;"><div class="g2"><button id="dlgCancel" class="bld" style="padding:10px;">Отмена</button><button id="dlgOk" class="bcl" style="padding:10px;">ОК</button></div></div>';
+  document.body.appendChild(dlg);
+})();
+function mtsAsk(title,defVal,isConfirm){
+  return new Promise(res=>{
+    const dlg=document.getElementById("mtsDlg"),inp=document.getElementById("dlgIn"),can=document.getElementById("dlgCancel"),ok=document.getElementById("dlgOk");
+    document.getElementById("dlgTitle").textContent=title;
+    document.getElementById("dlgMsg").textContent=isConfirm?"Подтвердите действие":"";
+    inp.style.display=isConfirm?"none":"block";inp.value=defVal||"";
+    dlg.style.display="flex";if(!isConfirm)setTimeout(()=>inp.focus(),50);
+    const done=v=>{dlg.style.display="none";ok.onclick=null;can.onclick=null;res(v)};
+    ok.onclick=()=>done(isConfirm?true:inp.value);
+    can.onclick=()=>done(isConfirm?false:null);
+  });
+}
+async function renEmp(){if(state.cur===STORE_KEY)return;const o=state.cur,n=await mtsAsk("Новое имя сотрудника:",o,false);if(!n||!n.trim()||n.trim()===o)return;const cl=n.trim();if(state.list.includes(cl)){note("Уже есть");return}const i=state.list.indexOf(o);if(i!==-1)state.list[i]=cl;state.tnps[cl]=state.tnps[o]||{g:0,n:0,b:0};delete state.tnps[o];state.cur=cl;renderEmps();loadVals();note("Переименовано: "+cl)}
+async function addEmp(){const n=await mtsAsk("Имя нового сотрудника:","",false);if(!n||!n.trim())return;const cl=n.trim();if(!state.list.includes(cl))state.list.push(cl);state.cur=cl;if(!state.tnps[cl])state.tnps[cl]={g:0,n:0,b:0};renderEmps();loadVals();note("Добавлен: "+cl)}
+async function delEmp(){if(state.cur===STORE_KEY)return;if(!(await mtsAsk("Удалить сотрудника "+state.cur+"?","",true)))return;delete state.tnps[state.cur];state.list=state.list.filter(x=>x!==state.cur);state.cur=STORE_KEY;renderEmps();loadVals();note("Удалено")}
+async function zeroAll(){if(!(await mtsAsk("Сбросить все оценки в 0?","",true)))return;state.sl={f:0,s:0};state.list.forEach(e=>state.tnps[e]={g:0,n:0,b:0});loadVals();note("Сброшено в 0")}
+async function changeDSPin(){const p=await mtsAsk("Новый пин-код ДС (4-6 цифр):",DS_PIN,false);if(!p||!p.trim())return;DS_PIN=p.trim();try{await fetch(DB_URL+"/ds_pin.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(DS_PIN)});note("Пин-код изменён на: "+DS_PIN)}catch(e){note("Ошибка сохранения пин-кода")}}
 </script>
 </body>
 </html>
